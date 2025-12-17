@@ -1,0 +1,132 @@
+.skeleton-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #E5E7EB;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 280px;
+    /* Approx height of real card */
+}
+
+/* Shimmer Animation */
+.sk-title,
+.sk-badge,
+.sk-author,
+.sk-tagline,
+.sk-meta,
+.sk-progress,
+.sk-pill,
+.sk-stats,
+.sk-btn {
+    background: #F3F4F6;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton-card .skeleton-header,
+.sk-tagline,
+.sk-meta-row,
+.sk-footer {
+    position: relative;
+}
+
+.skeleton-card *::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.5) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    animation: glimmer 1.5s infinite;
+    transform: translateX(-100%);
+}
+
+@keyframes glimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skeleton-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sk-title-group {
+    width: 60%;
+}
+
+.sk-title {
+    height: 20px;
+    width: 80%;
+    margin-bottom: 8px;
+}
+
+.sk-badge {
+    height: 16px;
+    width: 40px;
+}
+
+.sk-author {
+    height: 14px;
+    width: 80px;
+}
+
+.sk-tagline {
+    height: 14px;
+    width: 100%;
+}
+
+.sk-tagline.short {
+    width: 70%;
+    margin-top: -8px;
+}
+
+.sk-meta-row {
+    display: flex;
+    gap: 10px;
+}
+
+.sk-meta {
+    height: 14px;
+    width: 60px;
+}
+
+.sk-progress {
+    height: 10px;
+    width: 100%;
+}
+
+.sk-needs-row {
+    display: flex;
+    gap: 8px;
+}
+
+.sk-pill {
+    height: 20px;
+    width: 50px;
+    border-radius: 10px;
+}
+
+.sk-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.sk-stats {
+    height: 16px;
+    width: 100px;
+}
+
+.sk-btn {
+    height: 16px;
+    width: 60px;
+}
